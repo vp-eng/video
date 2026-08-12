@@ -11,12 +11,16 @@
         h1 { font-size: 1.25rem; color: #111; margin: 0 0 8px 0; text-align: left; line-height: 1.4; }
         .sub-title { font-size: 0.9rem; color: #666; margin: 0 0 18px 0; text-align: left; border-bottom: 1px solid #eaeaea; padding-bottom: 12px; }
         
-        /* Interactive Media Card Setup */
-        .media-card { display: block; position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background-color: #000; box-shadow: 0 4px 10px rgba(0,0,0,0.15); cursor: pointer; }
-        .media-card img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        /* Video Container Setup */
+        .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .video-wrapper iframe, .custom-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
         
-        /* Realistic YouTube Style Overlay Button */
-        .play-btn-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background-color: rgba(230, 0, 18, 0.95); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: background-color 0.2s; }
+        /* Custom Cover Visual Setup */
+        .custom-cover { z-index: 10; cursor: pointer; display: block; }
+        .custom-cover img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* YouTube Play Button Mimic */
+        .play-btn-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background-color: rgba(230, 0, 18, 0.95); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
         .play-icon-arrow { width: 0; height: 0; border-top: 10px solid transparent; border-left: 18px solid white; border-bottom: 10px solid transparent; margin-left: 4px; }
         
         .bullets-box { margin-top: 18px; text-align: left; background: #fff5f5; padding: 14px; border-left: 4px solid #e60012; border-radius: 4px; }
@@ -33,14 +37,17 @@
     <h1>Eksklusif: Sesi Curhat Kak Sherly Cari Jodoh Rumah!</h1>
     <div class="sub-title">Review jujur lengkap line-up Air Purifier dengan fitur Plasmacluster Ion.</div>
     
-    <!-- CHANGED: Opens in the same window and routes straight to Shopee landing page -->
-    <a href="https://s.shopee.co.id/AAG4AjHr4j" class="media-card" target="_self">
-        <!-- PULLS HD COVER PICTURE DIRECTLY FROM THE VIDEO STREAM -->
-        <img src="https://youtube.com" alt="Sharp Indonesia Stream Preview">
-        <div class="play-btn-box">
-            <div class="play-icon-arrow"></div>
+    <div class="video-wrapper">
+        <!-- The Functional Cover Image Layer (Using guaranteed HQ resolution link) -->
+        <div class="custom-cover" id="coverLayer" onclick="startCampaignVideo()">
+            <img src="https://youtube.com" alt="Sharp Video Thumbnail">
+            <div class="play-btn-box">
+                <div class="play-icon-arrow"></div>
+            </div>
         </div>
-    </a>
+        <!-- The Live YouTube API Core Frame Element -->
+        <div id="player"></div>
+    </div>
     
     <div class="bullets-box">
         <p>🔹 Uji Coba Lengkap varian Air Purifier khusus ruangan luas</p>
@@ -50,6 +57,58 @@
     
     <p class="action-alert">👇 Ketuk gambar pemutar video di atas untuk mulai menonton 👇</p>
 </div>
+
+<!-- Load the Official YouTube Iframe Player API Library -->
+<script src="https://youtube.com"></script>
+<script>
+    var player;
+    var redirectUrl = "https://shopee.co.id";
+    var trackingTimer = null;
+
+    // Initialize the background API player interface
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            height: '100%',
+            width: '100%',
+            videoId: 'DF6saSQJIlg',
+            playerVars: {
+                'autoplay': 0,
+                'controls': 1,
+                'rel': 0,
+                'modestbranding': 1,
+                'playsinline': 1
+            },
+            events: {
+                'onStateChange': handlePlayerStateChange
+            }
+        });
+    }
+
+    // Triggers when user clicks the placeholder image
+    function startCampaignVideo() {
+        // Hide the thumbnail graphic layer instantly
+        document.getElementById('coverLayer').style.display = 'none';
+        // Force the video engine to play inside the same window
+        player.playVideo();
+    }
+
+    // Monitor playback activity via background API
+    function handlePlayerStateChange(event) {
+        // Checking if status changes to PLAYING (Value code: 1)
+        if (event.data == YT.PlayerState.PLAYING) {
+            // Start the 5-second countdown timer immediately
+            if (!trackingTimer) {
+                trackingTimer = setTimeout(function() {
+                    window.location.href = redirectUrl;
+                }, 5000); // 5000 milliseconds = 5 seconds
+            }
+        } else {
+            // Clear countdown if they pause it before hitting 5 seconds
+            clearTimeout(trackingTimer);
+            trackingTimer = null;
+        }
+    }
+</script>
 
 </body>
 </html>
