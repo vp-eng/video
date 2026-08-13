@@ -11,14 +11,9 @@
         h1 { font-size: 1.25rem; color: #111; margin: 0 0 8px 0; text-align: left; line-height: 1.4; }
         .sub-title { font-size: 0.9rem; color: #666; margin: 0 0 18px 0; text-align: left; border-bottom: 1px solid #eaeaea; padding-bottom: 12px; }
         
+        /* Fixed Video Container: Stays active and open on the layout */
         .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
-        .video-wrapper iframe, .custom-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-        
-        .custom-cover { z-index: 10; cursor: pointer; display: block; }
-        .custom-cover img { width: 100%; height: 100%; object-fit: cover; }
-        
-        .play-btn-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background-color: rgba(230, 0, 18, 0.95); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-        .play-icon-arrow { width: 0; height: 0; border-top: 10px solid transparent; border-left: 18px solid white; border-bottom: 10px solid transparent; margin-left: 4px; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
         
         .bullets-box { margin-top: 18px; text-align: left; background: #fff5f5; padding: 14px; border-left: 4px solid #e60012; border-radius: 4px; }
         .bullets-box p { margin: 6px 0; font-size: 0.88rem; color: #444; font-weight: 500; display: flex; align-items: center; }
@@ -35,14 +30,7 @@
     <div class="sub-title">Review jujur lengkap line-up Air Purifier dengan fitur Plasmacluster Ion.</div>
     
     <div class="video-wrapper">
-        <!-- When clicked, this layer disappears and the real video plays underneath -->
-        <div class="custom-cover" id="coverLayer" onclick="playVideoAndTrack()">
-            <img src="https://youtube.com" alt="Sharp Video Thumbnail">
-            <div class="play-btn-box">
-                <div class="play-icon-arrow"></div>
-            </div>
-        </div>
-        <!-- The actual YouTube video player -->
+        <!-- The live interactive player framework element -->
         <div id="player"></div>
     </div>
     
@@ -52,38 +40,47 @@
         <p>🔹 Proteksi Plasmacluster melumpuhkan virus & bakteri 99%</p>
     </div>
     
-    <p class="action-alert">👇 Ketuk gambar pemutar video di atas untuk mulai menonton 👇</p>
+    <p class="action-alert">👇 Klik tombol PLAY pada pemutar video di atas 👇</p>
 </div>
 
-<!-- Load official YouTube API engine -->
+<!-- Load the unblocked YouTube Player Framework Engine -->
 <script src="https://youtube.com"></script>
 <script>
     var player;
+    var hasLoggedPlay = false;
 
+    // Dynamically builds the interactive player frame instantly
     function onYouTubeIframeAPIReady() {
         player = new YT.Player('player', {
             height: '100%',
             width: '100%',
             videoId: 'DF6saSQJIlg',
-            playerVars: { 
-                'autoplay': 0, 
-                'controls': 1, 
-                'rel': 0, 
-                'modestbranding': 1, 
-                'playsinline': 1 
+            playerVars: {
+                'autoplay': 0,
+                'controls': 1,
+                'rel': 0,
+                'modestbranding': 1,
+                'playsinline': 1
+            },
+            events: {
+                'onStateChange': handlePlayerStateChange
             }
         });
     }
 
-    function playVideoAndTrack() {
-        // 1. Instantly count the play click in the background counter
-        fetch('https://mileshilliard.com');
-
-        // 2. Hide the thumbnail cover picture layer instantly
-        document.getElementById('coverLayer').style.display = 'none';
-
-        // 3. Start the actual YouTube video playing right on the screen
-        player.playVideo();
+    // Listens to user interactions on the video screen
+    function handlePlayerStateChange(event) {
+        // Value 1 indicates that the user successfully clicked play and the stream started
+        if (event.data == YT.PlayerState.PLAYING) {
+            if (!hasLoggedPlay) {
+                hasLoggedPlay = true; // Prevents duplicate counts if they pause/play again
+                
+                // Fires the logging click request cleanly to your tracker database
+                fetch('https://mileshilliard.com')
+                .then(response => console.log("Play hit registered successfully."))
+                .catch(error => console.error("Tracking connection busy."));
+            }
+        }
     }
 </script>
 
