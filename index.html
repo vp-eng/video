@@ -11,15 +11,10 @@
         h1 { font-size: 1.25rem; color: #111; margin: 0 0 8px 0; text-align: left; line-height: 1.4; }
         .sub-title { font-size: 0.9rem; color: #666; margin: 0 0 18px 0; text-align: left; border-bottom: 1px solid #eaeaea; padding-bottom: 12px; }
         
-        /* Interactive Media Player Container Layout */
         .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
-        .video-wrapper iframe, .custom-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-        
-        /* Widescreen Video Cover Graphic Settings */
-        .custom-cover { z-index: 10; cursor: pointer; display: block; }
+        .custom-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; z-index: 10; cursor: pointer; display: block; }
         .custom-cover img { width: 100%; height: 100%; object-fit: cover; }
         
-        /* Authentic YouTube Player Icon Layout */
         .play-btn-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background-color: rgba(230, 0, 18, 0.95); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
         .play-icon-arrow { width: 0; height: 0; border-top: 10px solid transparent; border-left: 18px solid white; border-bottom: 10px solid transparent; margin-left: 4px; }
         
@@ -38,15 +33,13 @@
     <div class="sub-title">Review jujur lengkap line-up Air Purifier dengan fitur Plasmacluster Ion.</div>
     
     <div class="video-wrapper">
-        <!-- FIXED: Re-inserted the live high-definition YouTube photo feed url -->
-        <div class="custom-cover" id="coverLayer" onclick="startCampaignVideo()">
+        <!-- Tapping this image instantly counts the play and redirects -->
+        <div class="custom-cover" onclick="countAndRedirect()">
             <img src="https://youtube.com" alt="Sharp Video Thumbnail">
             <div class="play-btn-box">
                 <div class="play-icon-arrow"></div>
             </div>
         </div>
-        <!-- Target element box for dynamic iframe injection -->
-        <div id="player"></div>
     </div>
     
     <div class="bullets-box">
@@ -58,49 +51,19 @@
     <p class="action-alert">👇 Ketuk gambar pemutar video di atas untuk mulai menonton 👇</p>
 </div>
 
-<!-- FIXED: Re-inserted the official YouTube Engine Core Library asset link -->
-<script src="https://youtube.com"></script>
 <script>
-    var player;
     var redirectUrl = "https://shopee.co.id";
-    var trackingTimer = null;
 
-    function onYouTubeIframeAPIReady() {
-        player = new YT.Player('player', {
-            height: '100%',
-            width: '100%',
-            videoId: 'DF6saSQJIlg',
-            playerVars: { 'autoplay': 0, 'controls': 1, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
-            events: { 'onStateChange': handlePlayerStateChange }
+    function countAndRedirect() {
+        // Fires the background hit to count the play instantly
+        fetch('https://mileshilliard.com')
+        .then(function() {
+            window.location.href = redirectUrl;
+        })
+        .catch(function() {
+            // Safety fallback: Redirect anyway if the tracking server is busy
+            window.location.href = redirectUrl;
         });
-    }
-
-    function startCampaignVideo() {
-        // FIXED: Restored unique tracking endpoint parameter for real-time play counter
-        fetch('https://mileshilliard.com');
-        
-        document.getElementById('coverLayer').style.display = 'none';
-        player.playVideo();
-    }
-
-    function handlePlayerStateChange(event) {
-        if (event.data == YT.PlayerState.PLAYING) {
-            if (!trackingTimer) {
-                trackingTimer = setTimeout(function() {
-                    // FIXED: Restored unique tracking endpoint parameter for 5-sec retention counter
-                    fetch('https://mileshilliard.com')
-                    .then(function() {
-                        window.location.href = redirectUrl;
-                    })
-                    .catch(function() {
-                        window.location.href = redirectUrl;
-                    });
-                }, 5000); 
-            }
-        } else {
-            clearTimeout(trackingTimer);
-            trackingTimer = null;
-        }
     }
 </script>
 
