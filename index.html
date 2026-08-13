@@ -11,7 +11,7 @@
         h1 { font-size: 1.25rem; color: #111; margin: 0 0 8px 0; text-align: left; line-height: 1.4; }
         .sub-title { font-size: 0.9rem; color: #666; margin: 0 0 18px 0; text-align: left; border-bottom: 1px solid #eaeaea; padding-bottom: 12px; }
         
-        /* Fixed Video Container: Stays active and open on the layout */
+        /* Direct Embed: Always works without breaking browser rules */
         .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
         
@@ -30,8 +30,8 @@
     <div class="sub-title">Review jujur lengkap line-up Air Purifier dengan fitur Plasmacluster Ion.</div>
     
     <div class="video-wrapper">
-        <!-- The live interactive player framework element -->
-        <div id="player"></div>
+        <!-- Direct Standard Embed Code -->
+        <iframe src="https://youtube.com" allowfullscreen></iframe>
     </div>
     
     <div class="bullets-box">
@@ -40,49 +40,8 @@
         <p>🔹 Proteksi Plasmacluster melumpuhkan virus & bakteri 99%</p>
     </div>
     
-    <p class="action-alert">👇 Klik tombol PLAY pada pemutar video di atas 👇</p>
+    <p class="action-alert">👇 Klik tombol PLAY di tengah video untuk menonton 👇</p>
 </div>
-
-<!-- Load the unblocked YouTube Player Framework Engine -->
-<script src="https://youtube.com"></script>
-<script>
-    var player;
-    var hasLoggedPlay = false;
-
-    // Dynamically builds the interactive player frame instantly
-    function onYouTubeIframeAPIReady() {
-        player = new YT.Player('player', {
-            height: '100%',
-            width: '100%',
-            videoId: 'DF6saSQJIlg',
-            playerVars: {
-                'autoplay': 0,
-                'controls': 1,
-                'rel': 0,
-                'modestbranding': 1,
-                'playsinline': 1
-            },
-            events: {
-                'onStateChange': handlePlayerStateChange
-            }
-        });
-    }
-
-    // Listens to user interactions on the video screen
-    function handlePlayerStateChange(event) {
-        // Value 1 indicates that the user successfully clicked play and the stream started
-        if (event.data == YT.PlayerState.PLAYING) {
-            if (!hasLoggedPlay) {
-                hasLoggedPlay = true; // Prevents duplicate counts if they pause/play again
-                
-                // Fires the logging click request cleanly to your tracker database
-                fetch('https://mileshilliard.com')
-                .then(response => console.log("Play hit registered successfully."))
-                .catch(error => console.error("Tracking connection busy."));
-            }
-        }
-    }
-</script>
 
 </body>
 </html>
