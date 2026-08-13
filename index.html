@@ -11,15 +11,12 @@
         h1 { font-size: 1.25rem; color: #111; margin: 0 0 8px 0; text-align: left; line-height: 1.4; }
         .sub-title { font-size: 0.9rem; color: #666; margin: 0 0 18px 0; text-align: left; border-bottom: 1px solid #eaeaea; padding-bottom: 12px; }
         
-        /* FIXED: Form Container Wrapper forcing full 16:9 widescreen visibility */
-        .video-box-container { display: block; width: 100%; position: relative; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; background-color: #000; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 15px; }
-        .video-box-container form { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        /* Fixed Video Container: Forces perfect widescreen visibility */
+        .video-box-container { display: block; width: 100%; position: relative; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; background-color: #000; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 15px; cursor: pointer; }
+        .media-card-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
         
-        .media-card-btn { display: block; width: 100%; height: 100%; position: relative; cursor: pointer; border: none; padding: 0; margin: 0; background: #000; }
-        .media-card-btn img { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
-        
-        /* YouTube Overlay Play Interface Accent */
-        .play-btn-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background-color: rgba(230, 0, 18, 0.95); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        /* Authentic YouTube Player Icon Accent Overlay */
+        .play-btn-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background-color: rgba(230, 0, 18, 0.95); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 20; }
         .play-icon-arrow { width: 0; height: 0; border-top: 10px solid transparent; border-left: 18px solid white; border-bottom: 10px solid transparent; margin-left: 4px; }
 
         .bullets-box { margin-top: 18px; text-align: left; background: #fff5f5; padding: 14px; border-left: 4px solid #e60012; border-radius: 4px; }
@@ -36,18 +33,12 @@
     <h1>Eksklusif: Sesi Curhat Kak Sherly Cari Jodoh Rumah!</h1>
     <div class="sub-title">Review jujur lengkap line-up Air Purifier dengan fitur Plasmacluster Ion.</div>
     
-    <!-- FIXED: Wrapped layout inside a responsive height controller container -->
-    <div class="video-box-container">
-        <form action="https://youtube.com" method="GET" target="_self">
-            <input type="hidden" name="v" value="DF6saSQJIlg">
-            
-            <button type="submit" class="media-card-btn">
-                <img src="https://youtube.com" alt="Sharp Indonesia Stream Preview">
-                <div class="play-btn-box">
-                    <div class="play-icon-arrow"></div>
-                </div>
-            </button>
-        </form>
+    <!-- FIXED: Dynamic click trigger utilizing raw window destination parameters -->
+    <div class="video-box-container" onclick="openSharpStream()">
+        <img src="https://youtube.com" class="media-card-img" alt="Sharp Indonesia Stream Preview">
+        <div class="play-btn-box">
+            <div class="play-icon-arrow"></div>
+        </div>
     </div>
     
     <div class="bullets-box">
@@ -58,6 +49,14 @@
     
     <p class="action-alert">👇 Ketuk gambar pemutar video di atas untuk mulai menonton 👇</p>
 </div>
+
+<script>
+    function openSharpStream() {
+        // FIXED: Cache-busting URL configuration forcing modern browsers to reload the direct query parameters
+        var timestamp = new Date().getTime();
+        window.location.href = "https://youtube.com" + timestamp;
+    }
+</script>
 
 </body>
 </html>
