@@ -18,6 +18,7 @@
         .bullets-box { margin-top: 18px; text-align: left; background: #fff5f5; padding: 14px; border-left: 4px solid #e60012; border-radius: 4px; }
         .bullets-box p { margin: 6px 0; font-size: 0.88rem; color: #444; font-weight: 500; display: flex; align-items: center; }
         .action-alert { margin-top: 16px; font-size: 0.9rem; color: #e60012; font-weight: 700; animation: bounce 1.5s infinite; text-align: center; }
+        .fallback-link { display: inline-block; margin-top: 10px; font-size: 0.82rem; color: #666; text-decoration: underline; }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
     </style>
 </head>
@@ -26,4 +27,29 @@
 <div class="header">SHARP INDONESIA OFFICIAL FEATURE</div>
 
 <div class="container">
-    <h1>Dingin Lebih Cepat, Tidur Lebih Nyeny
+    <h1>Dingin Lebih Cepat, Tidur Lebih Nyenyak Bersama AC Sharp!</h1>
+    <div class="sub-title">Nikmati kenyamanan ruangan maksimal dengan teknologi pendingin hemat daya dan perlindungan kualitas Jepang.</div>
+    
+    <div class="video-wrapper">
+        <!-- Added referrerpolicy for GitHub Pages / HTTPS compatibility -->
+        <iframe 
+            src="https://www.youtube.com/embed/o7_KOJtquPw?rel=0" 
+            title="Sharp Indonesia AC Video"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <div class="bullets-box">
+        <p>🔹 Kesejukan merata tanpa hembusan angin langsung yang menusuk</p>
+        <p>🔹 Perlindungan 7 Shields standar Jepang yang tangguh & awet</p>
+        <p>🔹 Udara ruangan tetap segar, sehat, dan bebas polutan</p>
+    </div>
+    
+    <p class="action-alert">🎬 Klik PLAY di atas untuk tonton video lengkapnya 🎬</p>
+    <a class="fallback-link" href="https://www.youtube.com/watch?v=o7_KOJtquPw" target="_blank" rel="noopener noreferrer">Tonton langsung di YouTube jika video tidak muncul</a>
+</div>
+
+</body>
+</html>
